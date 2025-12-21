@@ -1,0 +1,18 @@
+model:
+  hidden_dim: 128
+
+dataloader:
+  batch_size: 256
+  shuffle: true
+  num_workers: 0
+  drop_last: true
+
+trainer:
+  lr: 1e-4
+  epochs: 10000
+  log_every: 1
+  sample_size: 5000
+  p_r_zero: 0.25
+  warmup_steps: auto     
+  warmup_epochs: 5      
+  schedule: cosine

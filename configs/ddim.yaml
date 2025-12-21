@@ -9,5 +9,6 @@ pipe:
 dataloader:
   batch_size: 256
   shuffle: true
+  num_workers: 1
 model:
   hidden_dim: 128

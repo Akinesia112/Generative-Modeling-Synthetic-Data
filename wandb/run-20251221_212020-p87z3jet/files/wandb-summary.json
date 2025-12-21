@@ -1,0 +1,1 @@
+{"loss_g":0.916888776421547,"energy_distance":0.027649997209063137,"acc_fake":0.8611213237047195,"_step":10099,"_wandb":{"runtime":5264},"_runtime":5264,"acc_real":0.3453469663858414,"epoch":10000,"loss_d":1.2850459098815918,"_timestamp":1.7663284664378507e+09,"wasserstein_distance":0.786950878479729}

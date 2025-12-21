@@ -1,0 +1,23 @@
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_setup.py:_flush():80] Current SDK version is 0.23.1
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_setup.py:_flush():80] Configure stats pid to 2998224
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_setup.py:_flush():80] Loading settings from /home/master/13/akinesia112/.config/wandb/settings
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_setup.py:_flush():80] Loading settings from /project/g/akinesia112/assignment-4-Akinesia112/wandb/settings
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_setup.py:_flush():80] Loading settings from environment variables
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_init.py:setup_run_log_directory():714] Logging user logs to /project/g/akinesia112/assignment-4-Akinesia112/wandb/run-20251221_183831-jygevnm4/logs/debug.log
+2025-12-21 18:38:31,828 INFO    MainThread:2998224 [wandb_init.py:setup_run_log_directory():715] Logging internal logs to /project/g/akinesia112/assignment-4-Akinesia112/wandb/run-20251221_183831-jygevnm4/logs/debug-internal.log
+2025-12-21 18:38:31,829 INFO    MainThread:2998224 [wandb_init.py:init():841] calling init triggers
+2025-12-21 18:38:31,829 INFO    MainThread:2998224 [wandb_init.py:init():846] wandb.init called with sweep_config: {}
+config: {'_wandb': {}}
+2025-12-21 18:38:31,829 INFO    MainThread:2998224 [wandb_init.py:init():889] starting backend
+2025-12-21 18:38:32,137 INFO    MainThread:2998224 [wandb_init.py:init():892] sending inform_init request
+2025-12-21 18:38:32,177 INFO    MainThread:2998224 [wandb_init.py:init():900] backend started and connected
+2025-12-21 18:38:32,179 INFO    MainThread:2998224 [wandb_init.py:init():970] updated telemetry
+2025-12-21 18:38:32,214 INFO    MainThread:2998224 [wandb_init.py:init():994] communicating run to backend with 90.0 second timeout
+2025-12-21 18:38:33,024 INFO    MainThread:2998224 [wandb_init.py:init():1041] starting run threads in backend
+2025-12-21 18:38:33,155 INFO    MainThread:2998224 [wandb_run.py:_console_start():2521] atexit reg
+2025-12-21 18:38:33,156 INFO    MainThread:2998224 [wandb_run.py:_redirect():2369] redirect: wrap_raw
+2025-12-21 18:38:33,156 INFO    MainThread:2998224 [wandb_run.py:_redirect():2438] Wrapping output streams.
+2025-12-21 18:38:33,156 INFO    MainThread:2998224 [wandb_run.py:_redirect():2461] Redirects installed.
+2025-12-21 18:38:33,165 INFO    MainThread:2998224 [wandb_init.py:init():1081] run started, returning control to user process
+2025-12-21 20:47:02,625 INFO    wandb-AsyncioManager-main:2998224 [service_client.py:_forward_responses():80] Reached EOF.
+2025-12-21 20:47:02,639 INFO    wandb-AsyncioManager-main:2998224 [mailbox.py:close():137] Closing mailbox, abandoning 1 handles.

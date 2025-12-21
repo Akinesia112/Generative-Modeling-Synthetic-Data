@@ -1,0 +1,9 @@
+  1%|█▍                                                                                                                                                    | 99/10000 [01:11<1:58:30,  1.39it/s]
+len(dataloader)= 20 warmup_steps= 100
+[Epoch 100 Sample Stats] Min: -178306.015625, Max: 225267.703125, NaN count: 0
+Traceback (most recent call last):
+  File "/project/g/akinesia112/assignment-4-Akinesia112/train.py", line 98, in <module>
+    trainer.fit(
+  File "/project/g/akinesia112/assignment-4-Akinesia112/src/diffusion.py", line 443, in fit
+    plt.figure()
+NameError: name 'plt' is not defined

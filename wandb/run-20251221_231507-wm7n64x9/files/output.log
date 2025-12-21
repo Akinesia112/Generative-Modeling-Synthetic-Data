@@ -1,0 +1,8 @@
+  1%|█▍                                                                                                                                                    | 99/10000 [00:51<1:26:27,  1.91it/s]
+len(dataloader)= 20 warmup_steps= 100
+Traceback (most recent call last):
+  File "/project/g/akinesia112/assignment-4-Akinesia112/train.py", line 91, in <module>
+    trainer.fit(
+  File "/project/g/akinesia112/assignment-4-Akinesia112/src/diffusion.py", line 411, in fit
+    save_scatter_png(target_sub, samples[:m], frame_path, title=f"DDPM Epoch {epoch+1}")
+NameError: name 'save_scatter_png' is not defined

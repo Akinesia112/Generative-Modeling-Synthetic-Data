@@ -2,6 +2,7 @@ name: gan
 dataloader:
   batch_size: 256
   shuffle: true
+  num_workers: 1
 generator:
   hidden_dim: 128
 discriminator:
@@ -9,4 +10,4 @@ discriminator:
 trainer:
   epochs: 10000
   lr: 1e-4
-  log_every: 100
+  log_every: 1

@@ -1,0 +1,6 @@
+Results Dir: results/ddpm_sinusoidal_evolution
+Checkpoints Dir: checkpoints/ddpm_sinusoidal
+Creating DDPM GIF...
+Creating DDPM GIF... (Total frames: 0)
+Warning: No frames were captured during training. GIF cannot be created.
+Check if epochs (10000) >= eval_every (100).
