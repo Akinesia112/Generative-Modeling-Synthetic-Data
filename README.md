@@ -254,10 +254,10 @@ In this section, you need to plot line charts for key metrics over time.
 | ![GAN Discriminator Loss](results/assets/gan_loss_d.png) | ![GAN Generator Loss](results/assets/gan_loss_g.png) |
 
 
-- DDPM: 
-DDPM Loss (Learned & Sinusoidal)
+- DDPM and Mean Flow: 
+DDPM and Mean Flow Loss (Learned & Sinusoidal)
 
-![DDPM Loss (Learned & Sinusoidal)](results/assets/ddpm_loss.png)
+![DDPM Loss (Learned & Sinusoidal)](results/assets/ddpm_meanflow_loss.png)
 
 > Observation / Insight: 
 * **GAN (Stable Equilibrium):** The training is remarkably stable. The discriminator loss settles around **1.3**, which aligns closely with the theoretical equilibrium value ($\approx 1.38$). This suggests the generator is producing high-quality samples that the discriminator struggles to distinguish from real data.
