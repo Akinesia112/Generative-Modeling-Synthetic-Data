@@ -45,6 +45,11 @@ uv run generate_sample.py -m ddpm --eta 1.0 --sweep_steps 1000,500,100,10,1
 # sweep meanflow steps
 uv run generate_sample.py -m meanflow --sweep_steps 1000,500,100,10,1
 
+# ablation study: ddpm embedding
+# !!!⚠️ In ddpm.yaml, please change 'time_embedding_type' # Options: sinusoidal, learned
+uv run train.py -m ddpm
+uv run generate_sample.py -m ddpm --num_inference_steps 1000
+
 # ablation study: sweep ddim eta
 uv run generate_sample.py -m ddim --num_inference_steps 1000 --sweep_eta 0,0.25,0.5,0.75,1
 ```
@@ -185,17 +190,19 @@ MeanFlow is largely step-invariant (ED ≈ 0.084–0.091, WD ≈ 1.03–1.05) an
   </tr>
   <tr>
     <td>Learned Embedding</td>
-    <td>TBD</td>
-    <td>TBD</td>
+    <td>0.1275</td>
+    <td>58.4644</td>
   </tr>
   <tr>
     <td>Sinusoidal Positional Embedding</td>
-    <td>TBD</td>
-    <td>TBD</td>
+    <td>0.1240</td>
+    <td>66.6073</td>
   </tr>
 </table>
 
-> Observation / Insight: TBD
+> Observation / Insight: 
+> The ablation study reveals a trade-off between the two embedding strategies. The **Sinusoidal Positional Embedding** achieves a slightly better (lower) **Energy Distance (0.1240 vs. 0.1275)**, suggesting that the fixed, continuous inductive bias of sinusoidal embeddings helps the model capture the global distribution statistics and diversity more stably.
+> Conversely, the **Learned Embedding** outperforms significantly on the **2-Wasserstein Distance (58.46 vs. 66.61)**. This indicates that allowing the model to learn flexible representations for each timestep may help it better minimize the specific transport cost and geometric alignment between the generated and target distributions, even if the global energy statistic is slightly marginally worse. Overall, while Learned Embeddings offer more flexibility, Sinusoidal Embeddings provide a robust baseline that is often preferred for its ability to generalize across continuous time steps.
 
 #### DDIM
 #Step: 1000
@@ -239,23 +246,54 @@ MeanFlow is largely step-invariant (ED ≈ 0.084–0.091, WD ≈ 1.03–1.05) an
 
 In this section, you need to plot line charts for key metrics over time.
 
-#### Training steps vs Training Loss: TBD
-- GAN: TBD
-- DDPM: TBD
+#### Training steps vs Training Loss: MSE
+- GAN: 
 
-> Observation / Insight: TBD
+| Discriminator Loss | Generator Loss |
+| :---: | :---: |
+| ![GAN Discriminator Loss](results/assets/gan_loss_d.png) | ![GAN Generator Loss](results/assets/gan_loss_g.png) |
 
-#### Per 100 epochs vs Energy Distance: TBD
-- GAN: TBD
-- DDPM: TBD
 
-> Observation / Insight: TBD
+- DDPM: 
+DDPM Loss (Learned & Sinusoidal)
 
-#### Per 100 epochs vs 2-Wasserstein Distance: TBD
-- GAN: TBD
-- DDPM: TBD
+![DDPM Loss (Learned & Sinusoidal)](results/assets/ddpm_loss.png)
 
-> Observation / Insight: TBD
+> Observation / Insight: 
+* **GAN (Stable Equilibrium):** The training is remarkably stable. The discriminator loss settles around **1.3**, which aligns closely with the theoretical equilibrium value ($\approx 1.38$). This suggests the generator is producing high-quality samples that the discriminator struggles to distinguish from real data.
+* **DDPM (Embedding Equivalence):** There is **negligible difference** between the *Learned* and *Sinusoidal* positional embeddings. Both loss curves overlap perfectly and plateau around 0.45, indicating that the fixed sinusoidal embedding is sufficient and the added learnable parameters provide no distinct advantage for this dataset.
+
+
+#### Per 100 epochs vs Energy Distance: 
+- GAN: 
+
+![GAN Training](results/gan_training/gan_ed_curve.png)
+
+
+- DDPM: Learned and Sinusoidal
+
+| Learned | Sinusoidal |
+| :---: | :---: |
+| ![DDPM Learned](results/ddpm_learned_training/ddpm_ed_curve.png) | ![DDPM Sinusoidal](results/ddpm_sinusoidal_training/ddpm_ed_curve.png) |
+
+> Observation / Insight: 
+> * **GAN (Oscillation):** The GAN metric fluctuates significantly (0.02–0.09) throughout training without a monotonic decrease. This noisy behavior reflects the adversarial instability where the generator constantly shifts its distribution to evade the discriminator rather than converging smoothly.
+> * **DDPM (Rapid Convergence):** Both DDPM variants show a dramatic, exponential decay in Energy Distance, dropping from extremely high values (>15,000) to near zero within the first 2,000 epochs. This confirms that the diffusion process effectively and stably aligns the generated distribution with the real data distribution, unlike the erratic GAN behavior.
+
+#### Per 100 epochs vs 2-Wasserstein Distance: 
+- GAN: 
+
+![GAN Training](results/gan_training/gan_wd_curve.png)
+
+- DDPM: Learned and Sinusoidal
+
+| Learned | Sinusoidal |
+| :---: | :---: |
+| ![DDPM Learned](results/ddpm_learned_training/ddpm_wd_curve.png) | ![DDPM Sinusoidal](results/ddpm_sinusoidal_training/ddpm_wd_curve.png) |
+
+> Observation / Insight: 
+> * **GAN (No Clear Trend):** Similar to the Energy Distance, the GAN's Wasserstein score oscillates (0.6–1.0) and lacks a clear downward trend after the initial phase. This indicates the model struggles to consistently minimize the transport cost to the true data manifold.
+> * **DDPM (Consistent Minimization):** The DDPM models demonstrate a clear, consistent reduction in Wasserstein distance. While the *Sinusoidal* embedding shows slightly higher variance (spikes) in later epochs compared to the *Learned* embedding, both converge effectively, validating the stability of the diffusion training objective.
 
 
 ### Visualization

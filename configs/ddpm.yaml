@@ -11,7 +11,7 @@ dataloader:
   num_workers: 1
 model:
   hidden_dim: 128
-  time_embedding_type: learned # Options: sinusoidal, learned
+  time_embedding_type: sinusoidal # Options: sinusoidal, learned
 trainer:
   epochs: 10000
   lr: 1e-4
